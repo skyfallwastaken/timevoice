@@ -11,7 +11,7 @@ class Invoice < ApplicationRecord
 
   belongs_to :workspace
   belongs_to :client
-  has_many :invoice_lines, dependent: :delete_all
+  has_many :invoice_lines, -> { order(:created_at, :id) }, dependent: :delete_all
   has_many :time_entries, through: :invoice_lines, source: :time_entry
 
   validates :period_start, presence: true
