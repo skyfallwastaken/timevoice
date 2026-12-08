@@ -57,7 +57,7 @@ class Invoice < ApplicationRecord
 
     entries = entries.in_date_range(period_start_date, period_end_date) if period_start_date && period_end_date
     entries = entries.where(user: user) if user
-    entries = entries.to_a
+    entries = entries.order(:start_at, :id).to_a
 
     return nil if entries.empty?
 
